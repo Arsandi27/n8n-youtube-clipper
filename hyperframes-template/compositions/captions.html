@@ -1,0 +1,380 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Anton";
+      src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Bebas Neue";
+      src: url("assets/fonts/BebasNeue-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Playfair Display";
+      src: url("assets/fonts/PlayfairDisplay-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Playfair Display";
+      src: url("assets/fonts/PlayfairDisplay-BoldItalic.woff2") format("woff2");
+      font-weight: 700;
+      font-style: italic;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Caveat";
+      src: url("assets/fonts/Caveat-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    /* Stays inside the 9:16 TikTok safe area below y=840 (x: 120..780, y: 288..1248) */
+    .cap-group {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      overflow: visible;
+      opacity: 0;
+      visibility: hidden;
+      will-change: transform, opacity, filter;
+    }
+    .cap-group--top {
+      top: 376px;
+    }
+    .cap-group--behind {
+      top: 430px;
+    }
+    .cap-group--bottom {
+      top: auto;
+      bottom: 360px;
+    }
+
+    .cap-setup {
+      display: inline-block;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.04;
+      color: var(--cap-ink, #e5e4e2);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.72);
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .cap-hero {
+      display: inline-block;
+      font-family: "Anton", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      line-height: 0.94;
+      color: var(--cap-ink, #e5e4e2);
+      text-shadow:
+        0 6px 24px rgba(0, 0, 0, 0.78),
+        0 2px 6px rgba(0, 0, 0, 0.85);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0.42) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0.42) 100%);
+      white-space: nowrap;
+    }
+    .cap-hero--red {
+      color: var(--cap-accent, #d40103);
+    }
+
+    /* Clean mode (video1.mp4 style): Bebas Neue condensed all-caps */
+    .cap-group--clean .cap-setup {
+      font-family: "Bebas Neue", sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+    .cap-group--clean .cap-hero {
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 0.025em;
+    }
+
+    /* Crimson handwritten aside overlapping bottom-right of hero text (video2.mp4 signature) */
+    .cap-note {
+      display: inline-block;
+      align-self: flex-end;
+      margin-top: -18px;
+      margin-right: 12px;
+      font-family: "Caveat", cursive;
+      font-weight: 600;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--cap-accent, #d40103);
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
+      transform: rotate(-4deg);
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-stage"></div>
+  </div>
+
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var data = window.__HF_TIMELINE_DATA || {};
+      var vars =
+        window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+          ? window.__hyperframes.getVariables()
+          : {};
+
+      var rootEl = document.getElementById("root");
+      var stage = document.getElementById("cap-stage");
+      var styleMode = vars.styleMode || data.style || "editorial-mixed";
+      var inkColor = vars.colorInk || (data.palette && data.palette.textColor) || "#E5E4E2";
+      var accentColor = vars.colorAccent || (data.palette && data.palette.accentColor) || "#D40103";
+      var globalZone = vars.captionZone || "bottom";
+      var hasCutout = Boolean(data.video && data.video.cutoutSrc);
+      var totalDuration = Number(data.video && data.video.duration) || 41.834;
+
+      rootEl.style.setProperty("--cap-ink", inkColor);
+      rootEl.style.setProperty("--cap-accent", accentColor);
+
+      var measureCanvas = document.createElement("canvas");
+      var measureCtx = measureCanvas.getContext("2d");
+
+      function fitFontSize(text, fontFamily, fontWeight, baseSize, minSize, maxWidth) {
+        if (!text) return baseSize;
+        var size = baseSize;
+        while (size > minSize) {
+          measureCtx.font = fontWeight + " " + size + 'px "' + fontFamily + '"';
+          if (measureCtx.measureText(text).width <= maxWidth) return size;
+          size -= 2;
+        }
+        return minSize;
+      }
+
+      // Fallback auto-chunking if only raw Groq Whisper `words` are provided
+      function fallbackPhrasesFromWords(words) {
+        if (!Array.isArray(words) || !words.length) return [];
+        var out = [];
+        var buf = [];
+        for (var i = 0; i < words.length; i++) {
+          buf.push(words[i]);
+          var next = i + 1 < words.length ? words[i + 1] : null;
+          var txt = String(words[i].word || words[i].text || "").trim();
+          var gap = next ? Number(next.start) - Number(words[i].end) : 99;
+          if (buf.length >= 3 || /[.!?]$/.test(txt) || gap >= 0.18 || !next) {
+            var s = Number(buf[0].start);
+            var e = next && Number(next.start) - Number(buf[buf.length - 1].end) < 0.22
+              ? Number(next.start)
+              : Number(buf[buf.length - 1].end) + 0.15;
+            var clean = buf.map(function (w) {
+              return String(w.word || w.text || "").replace(/[.,!?;:]+$/g, "");
+            });
+            var splitAt = clean.length >= 3 ? Math.ceil(clean.length / 2) : 0;
+            out.push({
+              id: "auto_" + out.length,
+              start: s,
+              end: Math.max(s + 0.15, e),
+              setup: splitAt ? clean.slice(0, splitAt).join(" ").toUpperCase() : "",
+              hero: (splitAt ? clean.slice(splitAt) : clean).join(" ").toUpperCase(),
+              heroColor: buf.some(function (w) { return w.color === "red" || w.emphasis; }) ? "red" : "white",
+              note: "",
+              zone: "auto",
+              animation: "pop",
+            });
+            buf = [];
+          }
+        }
+        return out;
+      }
+
+      var phrases =
+        data.captions && Array.isArray(data.captions.phrases) && data.captions.phrases.length > 0
+          ? data.captions.phrases
+          : fallbackPhrasesFromWords(data.captions && data.captions.words);
+
+      function resolveZone(phraseZone) {
+        var z = globalZone !== "bottom" && globalZone !== "auto" ? globalZone : phraseZone || "bottom";
+        if (z === "auto") return "bottom";
+        return z;
+      }
+
+      function buildAndRegister() {
+        var tl = gsap.timeline({ paused: true });
+        var isClean = styleMode === "impact-clean";
+        var maxLineW = 550; // stays inside 660px TikTok lower safe width even at 1.16x emphasis punch scale
+
+        phrases.forEach(function (phrase, idx) {
+          var zone = resolveZone(phrase.zone);
+          var group = document.createElement("div");
+          group.id = "cap-g-" + idx;
+          group.className =
+            "cap-group cap-group--" + zone + (isClean ? " cap-group--clean" : "");
+
+          var setupEl = null;
+          if (phrase.setup) {
+            setupEl = document.createElement("div");
+            setupEl.id = "cap-setup-" + idx;
+            setupEl.className = "cap-setup";
+            setupEl.textContent = phrase.setup;
+            var setupFamily = isClean ? "Bebas Neue" : "Playfair Display";
+            var setupWeight = isClean ? "400" : "700";
+            var setupSize = fitFontSize(
+              phrase.setup,
+              setupFamily,
+              setupWeight,
+              isClean ? 58 : 48,
+              28,
+              maxLineW
+            );
+            setupEl.style.fontSize = setupSize + "px";
+            group.appendChild(setupEl);
+          }
+
+          var heroEl = null;
+          if (phrase.hero) {
+            heroEl = document.createElement("div");
+            heroEl.id = "cap-hero-" + idx;
+            heroEl.className =
+              "cap-hero" + (phrase.heroColor === "red" ? " cap-hero--red" : "");
+            heroEl.textContent = phrase.hero;
+            var heroFamily = isClean ? "Bebas Neue" : "Anton";
+            var heroSize = fitFontSize(
+              phrase.hero,
+              heroFamily,
+              "400",
+              isClean ? 106 : 118,
+              46,
+              maxLineW
+            );
+            heroEl.style.fontSize = heroSize + "px";
+            group.appendChild(heroEl);
+          }
+
+          var noteEl = null;
+          if (phrase.note && !isClean) {
+            noteEl = document.createElement("div");
+            noteEl.id = "cap-note-" + idx;
+            noteEl.className = "cap-note";
+            noteEl.textContent = phrase.note;
+            var noteSize = fitFontSize(phrase.note, "Caveat", "600", 54, 34, 420);
+            noteEl.style.fontSize = noteSize + "px";
+            group.appendChild(noteEl);
+          }
+
+          stage.appendChild(group);
+
+          var s = Math.max(0, Number(phrase.start || 0));
+          var e = Math.min(totalDuration, Math.max(s + 0.15, Number(phrase.end || s + 1)));
+          var dur = e - s;
+          var exitDur = Math.min(0.11, dur * 0.25);
+          var isEmphasis = Boolean(
+            phrase.emphasis || phrase.heroColor === "red" || phrase.animation === "slam"
+          );
+
+          // Open group cleanly
+          tl.set(group, { opacity: 1, visibility: "visible" }, s);
+
+          if (setupEl) {
+            tl.fromTo(
+              setupEl,
+              { opacity: 0, y: 8 },
+              { opacity: 1, y: 0, duration: Math.min(0.11, dur * 0.3), ease: "power2.out" },
+              s
+            );
+          }
+
+          if (heroEl) {
+            var heroDelay = setupEl ? Math.min(0.06, dur * 0.15) : 0;
+            if (isEmphasis) {
+              // Quick forward-and-back punch/slam scale ONLY on emphasis keywords
+              var punchIn = Math.min(0.09, dur * 0.22);
+              var settleDur = Math.min(0.13, dur * 0.30);
+              tl.fromTo(
+                heroEl,
+                { opacity: 0, scale: 0.84, filter: "blur(4px)" },
+                {
+                  opacity: 1,
+                  scale: 1.16,
+                  filter: "blur(0px)",
+                  duration: punchIn,
+                  ease: "power3.out",
+                },
+                s + heroDelay
+              );
+              tl.to(
+                heroEl,
+                {
+                  scale: 1,
+                  duration: settleDur,
+                  ease: "back.out(1.6)",
+                },
+                s + heroDelay + punchIn
+              );
+            } else {
+              tl.fromTo(
+                heroEl,
+                { opacity: 0, y: 8 },
+                {
+                  opacity: 1,
+                  y: 0,
+                  duration: Math.min(0.12, dur * 0.32),
+                  ease: "power2.out",
+                },
+                s + heroDelay
+              );
+            }
+          }
+
+          if (noteEl) {
+            var noteAt = s + Math.min(0.22, dur * 0.35);
+            var noteDur = Math.min(0.24, Math.max(0.10, e - noteAt - exitDur));
+            tl.fromTo(
+              noteEl,
+              { opacity: 0, clipPath: "inset(0 100% 0 0)" },
+              { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: noteDur, ease: "power2.out" },
+              noteAt
+            );
+          }
+
+          // Quick crisp exit + hard kill so no stale caption remains
+          tl.fromTo(
+            group,
+            { opacity: 1 },
+            { opacity: 0, duration: exitDur, ease: "power2.in" },
+            Math.max(s + 0.05, e - exitDur)
+          );
+          tl.set(group, { opacity: 0, visibility: "hidden" }, e);
+        });
+
+        tl.to({}, { duration: totalDuration }, 0);
+        window.__timelines["captions"] = tl;
+        tl.seek(0);
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(buildAndRegister);
+      } else {
+        buildAndRegister();
+      }
+    })();
+  </script>
+</template>

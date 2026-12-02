@@ -1,0 +1,29 @@
+# Environment & Secrets
+.env
+*.pem
+*.key
+
+# Video, Audio, Subtitles & Temporary Media
+workspace/
+video/
+*.mp4
+*.mp3
+*.wav
+*.webm
+*.ass
+*.srt
+hyperframes-template/assets/speaker.mp4
+
+# n8n Local Data & Database
+n8n_data/
+.n8n/
+*.sqlite
+*.sqlite3
+
+# Node & Python Cache
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store

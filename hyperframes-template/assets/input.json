@@ -1,0 +1,584 @@
+{
+  "version": "1.0",
+  "style": "editorial-mixed",
+  "palette": {
+    "textColor": "#E5E4E2",
+    "accentColor": "#EF2D2F",
+    "shadowColor": "rgba(0, 0, 0, 0.68)"
+  },
+  "video": {
+    "src": "assets/speaker.mp4",
+    "cutoutSrc": "",
+    "duration": 41.834,
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "captions": {
+    "words": [
+      {
+        "id": "w0",
+        "word": "Orang",
+        "start": 0.1,
+        "end": 0.28,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w1",
+        "word": "itu",
+        "start": 0.28,
+        "end": 0.4,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w2",
+        "word": "gak",
+        "start": 0.4,
+        "end": 0.52,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "word": "beli",
+        "start": 0.52,
+        "end": 0.85,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w4",
+        "word": "bor",
+        "start": 0.85,
+        "end": 1.35,
+        "emphasis": true,
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "word": "karena",
+        "start": 1.35,
+        "end": 2.4,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w6",
+        "word": "dia",
+        "start": 2.48,
+        "end": 2.68,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w7",
+        "word": "mau",
+        "start": 2.68,
+        "end": 2.9,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w8",
+        "word": "lubang",
+        "start": 2.9,
+        "end": 3.22,
+        "emphasis": true,
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "word": "di",
+        "start": 3.22,
+        "end": 3.45,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w10",
+        "word": "temboknya",
+        "start": 3.45,
+        "end": 4.05,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w11",
+        "word": "dia",
+        "start": 4.05,
+        "end": 4.34,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w12",
+        "word": "bukan",
+        "start": 4.34,
+        "end": 4.78,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w13",
+        "word": "dia",
+        "start": 4.78,
+        "end": 5.02,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w14",
+        "word": "mau",
+        "start": 5.02,
+        "end": 5.22,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w15",
+        "word": "beli",
+        "start": 5.22,
+        "end": 5.45,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w16",
+        "word": "bor",
+        "start": 5.45,
+        "end": 5.66,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w17",
+        "word": "dia",
+        "start": 5.66,
+        "end": 5.88,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w18",
+        "word": "mau",
+        "start": 5.88,
+        "end": 6.1,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w19",
+        "word": "lubang",
+        "start": 6.1,
+        "end": 6.34,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w20",
+        "word": "di",
+        "start": 6.34,
+        "end": 6.58,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w21",
+        "word": "temboknya",
+        "start": 6.58,
+        "end": 7.05,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w22",
+        "word": "tapi",
+        "start": 7.05,
+        "end": 7.28,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w23",
+        "word": "apakah",
+        "start": 7.28,
+        "end": 7.52,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w24",
+        "word": "dia",
+        "start": 7.52,
+        "end": 7.75,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w25",
+        "word": "pengen",
+        "start": 7.75,
+        "end": 7.98,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w26",
+        "word": "beli",
+        "start": 7.98,
+        "end": 8.4,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w27",
+        "word": "lubang",
+        "start": 8.4,
+        "end": 8.78,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w28",
+        "word": "juga?",
+        "start": 8.78,
+        "end": 9.08,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w29",
+        "word": "Jawabannya",
+        "start": 9.08,
+        "end": 9.55,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w30",
+        "word": "enggak.",
+        "start": 9.55,
+        "end": 10.1,
+        "emphasis": true,
+        "color": "red"
+      },
+      {
+        "id": "w31",
+        "word": "Yang",
+        "start": 11.76,
+        "end": 11.98,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w32",
+        "word": "dia",
+        "start": 11.98,
+        "end": 12.18,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w33",
+        "word": "mau",
+        "start": 12.18,
+        "end": 12.38,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w34",
+        "word": "beli",
+        "start": 12.38,
+        "end": 12.6,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w35",
+        "word": "adalah",
+        "start": 12.6,
+        "end": 12.76,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w36",
+        "word": "dia",
+        "start": 12.76,
+        "end": 12.96,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w37",
+        "word": "mau",
+        "start": 12.96,
+        "end": 13.15,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w38",
+        "word": "pasang",
+        "start": 13.15,
+        "end": 13.34,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w39",
+        "word": "rak",
+        "start": 13.34,
+        "end": 13.68,
+        "emphasis": true,
+        "color": "red"
+      },
+      {
+        "id": "w40",
+        "word": "di situ",
+        "start": 13.68,
+        "end": 14,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w41",
+        "word": "dengan",
+        "start": 14,
+        "end": 14.14,
+        "emphasis": false,
+        "color": "white"
+      },
+      {
+        "id": "w42",
+        "word": "rapih",
+        "start": 14.14,
+        "end": 14.5,
+        "emphasis": false,
+        "color": "white"
+      }
+    ],
+    "phrases": [
+      {
+        "id": "p0",
+        "start": 0.12,
+        "end": 1.35,
+        "setup": "ORANG ITU GAK",
+        "hero": "BELI BOR",
+        "heroColor": "white",
+        "emphasis": false,
+        "note": "",
+        "zone": "bottom",
+        "animation": "pop",
+        "words": []
+      },
+      {
+        "id": "p1",
+        "start": 1.35,
+        "end": 3.22,
+        "setup": "KARENA DIA MAU",
+        "hero": "LUBANG",
+        "heroColor": "red",
+        "emphasis": true,
+        "note": "di temboknya",
+        "zone": "bottom",
+        "animation": "slam",
+        "words": []
+      },
+      {
+        "id": "p2",
+        "start": 3.22,
+        "end": 5.66,
+        "setup": "BUKAN DIA MAU",
+        "hero": "BELI BOR",
+        "heroColor": "white",
+        "emphasis": false,
+        "note": "",
+        "zone": "bottom",
+        "animation": "pop",
+        "words": []
+      },
+      {
+        "id": "p3",
+        "start": 5.66,
+        "end": 7.28,
+        "setup": "DIA MAU LUBANG",
+        "hero": "DI TEMBOKNYA",
+        "heroColor": "white",
+        "emphasis": false,
+        "note": "",
+        "zone": "bottom",
+        "animation": "pop",
+        "words": []
+      },
+      {
+        "id": "p4",
+        "start": 7.28,
+        "end": 9.08,
+        "setup": "TAPI APAKAH DIA",
+        "hero": "MAU LUBANG?",
+        "heroColor": "white",
+        "emphasis": false,
+        "note": "",
+        "zone": "bottom",
+        "animation": "pop",
+        "words": []
+      },
+      {
+        "id": "p5",
+        "start": 9.08,
+        "end": 11.76,
+        "setup": "JAWABANNYA",
+        "hero": "ENGGAK",
+        "heroColor": "red",
+        "emphasis": true,
+        "note": "bukan itu",
+        "zone": "bottom",
+        "animation": "slam",
+        "words": []
+      },
+      {
+        "id": "p6",
+        "start": 11.76,
+        "end": 14.5,
+        "setup": "YANG DIA MAU",
+        "hero": "PASANG RAK",
+        "heroColor": "red",
+        "emphasis": true,
+        "note": "dengan rapih",
+        "zone": "bottom",
+        "animation": "pop",
+        "words": []
+      },
+      {
+        "id": "p7",
+        "start": 14.76,
+        "end": 16.96,
+        "setup": "RUMAHNYA RAPIH",
+        "hero": "MAKANYA BELI",
+        "heroColor": "white",
+        "emphasis": false,
+        "note": "",
+        "zone": "bottom",
+        "animation": "pop",
+        "words": []
+      },
+      {
+        "id": "p8",
+        "start": 16.96,
+        "end": 19.36,
+        "setup": "JADI LU HARUS",
+        "hero": "SPOT KEBUTUHAN",
+        "heroColor": "red",
+        "emphasis": true,
+        "note": "",
+        "zone": "bottom",
+        "animation": "slam",
+        "words": []
+      },
+      {
+        "id": "p9",
+        "start": 19.36,
+        "end": 22.74,
+        "setup": "ORANG GAK BAYAR",
+        "hero": "AKUNTAN",
+        "heroColor": "white",
+        "emphasis": false,
+        "note": "karena seneng angka",
+        "zone": "bottom",
+        "animation": "pop",
+        "words": []
+      },
+      {
+        "id": "p10",
+        "start": 24.68,
+        "end": 29.78,
+        "setup": "ORANG BAYAR",
+        "hero": "HASIL CEPAT",
+        "heroColor": "red",
+        "emphasis": true,
+        "note": "dari lama jadi cepat",
+        "zone": "bottom",
+        "animation": "slam",
+        "words": []
+      },
+      {
+        "id": "p11",
+        "start": 29.78,
+        "end": 35.62,
+        "setup": "DARI BINGUNG",
+        "hero": "JADI TAHU",
+        "heroColor": "white",
+        "emphasis": false,
+        "note": "",
+        "zone": "bottom",
+        "animation": "pop",
+        "words": []
+      },
+      {
+        "id": "p12",
+        "start": 35.62,
+        "end": 41.6,
+        "setup": "DARI KETAKUTAN",
+        "hero": "JADI TENANG",
+        "heroColor": "red",
+        "emphasis": true,
+        "note": "itu yang dibayar",
+        "zone": "bottom",
+        "animation": "slam",
+        "words": []
+      }
+    ]
+  },
+  "camera": [],
+  "overlays": [
+    {
+      "id": "ov_hook",
+      "start": 0.1,
+      "end": 3.5,
+      "type": "hook-badge",
+      "text": "ORANG NGGAK PERNAH BELI PRODUK LU",
+      "subtext": "",
+      "color": ""
+    },
+    {
+      "id": "ov_glow_1",
+      "start": 1.35,
+      "end": 3.22,
+      "type": "red-glow",
+      "text": "",
+      "subtext": "",
+      "color": ""
+    },
+    {
+      "id": "ov_pill_1",
+      "start": 11.8,
+      "end": 14.5,
+      "type": "callout-pill",
+      "text": "SELL THE OUTCOME",
+      "subtext": "Bukan fiturnya",
+      "color": ""
+    },
+    {
+      "id": "ov_glow_2",
+      "start": 24.68,
+      "end": 29.78,
+      "type": "red-glow",
+      "text": "",
+      "subtext": "",
+      "color": ""
+    },
+    {
+      "id": "ov_glow_3",
+      "start": 35.62,
+      "end": 41.6,
+      "type": "red-glow",
+      "text": "",
+      "subtext": "",
+      "color": ""
+    }
+  ]
+}

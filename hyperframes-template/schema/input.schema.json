@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HyperFrames Dynamic Talking-Head Template Input",
+  "description": "Input JSON schema combining 9:16 cropped video, Groq Whisper word timestamps, and AI editing instructions.",
+  "type": "object",
+  "properties": {
+    "version": { "type": "string", "default": "1.0" },
+    "style": {
+      "type": "string",
+      "enum": ["editorial-mixed", "impact-clean"],
+      "default": "editorial-mixed",
+      "description": "editorial-mixed replicates video2 (Playfair serif + Anton condensed + Caveat crimson aside); impact-clean replicates video1 (Bebas Neue bold)."
+    },
+    "palette": {
+      "type": "object",
+      "properties": {
+        "textColor": { "type": "string", "default": "#E5E4E2" },
+        "accentColor": { "type": "string", "default": "#D40103" },
+        "shadowColor": { "type": "string", "default": "rgba(0, 0, 0, 0.65)" }
+      }
+    },
+    "video": {
+      "type": "object",
+      "properties": {
+        "src": { "type": "string", "default": "assets/speaker.mp4" },
+        "cutoutSrc": {
+          "type": "string",
+          "default": "",
+          "description": "Optional transparent WebM subject cutout for true text-behind-speaker depth."
+        },
+        "duration": { "type": "number", "minimum": 0.5 },
+        "fps": { "type": "number", "default": 30 },
+        "width": { "type": "integer", "default": 1080 },
+        "height": { "type": "integer", "default": 1920 }
+      }
+    },
+    "captions": {
+      "type": "object",
+      "properties": {
+        "words": {
+          "type": "array",
+          "description": "Groq Whisper verbose_json word timestamps.",
+          "items": {
+            "type": "object",
+            "required": ["start", "end"],
+            "properties": {
+              "word": { "type": "string" },
+              "text": { "type": "string" },
+              "start": { "type": "number" },
+              "end": { "type": "number" },
+              "emphasis": { "type": "boolean" },
+              "color": { "type": "string", "enum": ["white", "red"] }
+            }
+          }
+        },
+        "phrases": {
+          "type": "array",
+          "description": "AI-directed kinetic typography blocks.",
+          "items": {
+            "type": "object",
+            "required": ["start", "end"],
+            "properties": {
+              "id": { "type": "string" },
+              "start": { "type": "number" },
+              "end": { "type": "number" },
+              "setup": { "type": "string" },
+              "hero": { "type": "string" },
+              "heroColor": { "type": "string", "enum": ["white", "red"], "default": "white" },
+              "note": { "type": "string" },
+              "zone": { "type": "string", "enum": ["bottom", "auto", "top", "behind"], "default": "bottom" },
+              "emphasis": { "type": "boolean", "default": false },
+              "animation": { "type": "string", "enum": ["pop", "slam", "blur-snap", "slide-up"], "default": "pop" }
+            }
+          }
+        }
+      }
+    },
+    "camera": {
+      "type": "array",
+      "description": "AI-directed zoom-in, zoom-out, creep, and pan keyframes.",
+      "items": {
+        "type": "object",
+        "required": ["start", "end"],
+        "properties": {
+          "start": { "type": "number" },
+          "end": { "type": "number" },
+          "type": { "type": "string", "enum": ["wide", "punch-in", "creep", "pull-out", "pan"] },
+          "fromScale": { "type": "number" },
+          "toScale": { "type": "number" },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "tilt": { "type": "number" },
+          "pan": { "type": "number" },
+          "duration": { "type": "number" },
+          "ease": { "type": "string" },
+          "defocus": { "type": "boolean" },
+          "transition": { "type": "string", "enum": ["cut", "punch", "dip", "flash"] }
+        }
+      }
+    },
+    "overlays": {
+      "type": "array",
+      "description": "AI-directed graphic overlays (hook badge, callout pill, atmospheric red glow).",
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "type"],
+        "properties": {
+          "start": { "type": "number" },
+          "end": { "type": "number" },
+          "type": { "type": "string", "enum": ["hook-badge", "callout-pill", "red-glow", "dip-cut"] },
+          "text": { "type": "string" },
+          "subtext": { "type": "string" },
+          "color": { "type": "string" }
+        }
+      }
+    }
+  }
+}

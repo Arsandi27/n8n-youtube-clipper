@@ -1,0 +1,287 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Anton";
+      src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Playfair Display";
+      src: url("assets/fonts/PlayfairDisplay-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Hook badge di bagian atas layar (top: 240px pada kanvas 1080x1920) */
+    .ov-hook-wrap {
+      position: absolute;
+      top: 240px;
+      left: 120px;
+      width: 760px;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .ov-hook-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(10, 10, 14, 0.84);
+      border: 2px solid rgba(212, 1, 3, 0.72);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      max-width: 740px;
+    }
+    .ov-hook-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--ov-accent, #d40103);
+      flex-shrink: 0;
+    }
+    .ov-hook-text {
+      font-family: "Anton", sans-serif;
+      font-size: 30px;
+      letter-spacing: 0.04em;
+      color: var(--ov-ink, #e5e4e2);
+      text-transform: uppercase;
+      line-height: 1.28;
+      white-space: normal;
+      text-align: center;
+    }
+
+    /* Lower-band editorial callout card (above lowered bottom captions) */
+    .ov-callout-wrap {
+      position: absolute;
+      bottom: 580px;
+      left: 120px;
+      width: 660px;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .ov-callout-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 26px;
+      background: rgba(12, 12, 16, 0.84);
+      border-left: 6px solid var(--ov-accent, #d40103);
+      border-radius: 8px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+      max-width: 700px;
+    }
+    .ov-callout-title {
+      font-family: "Anton", sans-serif;
+      font-size: 40px;
+      letter-spacing: 0.03em;
+      color: var(--ov-ink, #e5e4e2);
+      text-transform: uppercase;
+      line-height: 1.02;
+    }
+    .ov-callout-sub {
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      color: #c9c7c3;
+      line-height: 1.15;
+    }
+
+    /* Atmospheric crimson radial glow behind bottom emphasis phrases */
+    .ov-red-glow {
+      position: absolute;
+      bottom: 240px;
+      left: 90px;
+      width: 720px;
+      height: 400px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(212, 1, 3, 0.14) 0%, rgba(212, 1, 3, 0) 72%);
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* 3-frame dip-cut / flash overlay */
+    .ov-dip {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      opacity: 0;
+      visibility: hidden;
+    }
+  </style>
+
+  <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920">
+    <div id="ov-stage"></div>
+  </div>
+
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var data = window.__HF_TIMELINE_DATA || {};
+      var vars =
+        window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+          ? window.__hyperframes.getVariables()
+          : {};
+
+      var rootEl = document.getElementById("root");
+      var stage = document.getElementById("ov-stage");
+      var totalDuration = Number(data.video && data.video.duration) || 41.834;
+      var inkColor = vars.colorInk || (data.palette && data.palette.textColor) || "#E5E4E2";
+      var accentColor = vars.colorAccent || (data.palette && data.palette.accentColor) || "#D40103";
+
+      rootEl.style.setProperty("--ov-ink", inkColor);
+      rootEl.style.setProperty("--ov-accent", accentColor);
+
+      var overlays = Array.isArray(data.overlays) ? data.overlays.slice() : [];
+      if (vars.hookText && String(vars.hookText).trim().length > 0) {
+        overlays = overlays.filter(function (o) {
+          return o.type !== "hook-badge";
+        });
+        overlays.unshift({
+          id: "ov_var_hook",
+          start: 0.1,
+          end: Math.min(totalDuration, 3.5),
+          type: "hook-badge",
+          text: String(vars.hookText).trim().toUpperCase(),
+        });
+      }
+
+      function buildAndRegister() {
+        var tl = gsap.timeline({ paused: true });
+
+        overlays.forEach(function (ov, idx) {
+          var s = Math.max(0, Number(ov.start || 0));
+          var e = Math.min(totalDuration, Math.max(s + 0.15, Number(ov.end || s + 3)));
+          var dur = e - s;
+
+          if (ov.type === "hook-badge" && ov.text) {
+            var wrap = document.createElement("div");
+            wrap.id = "ov-hook-" + idx;
+            wrap.className = "ov-hook-wrap";
+            wrap.innerHTML =
+              '<div class="ov-hook-pill"><span class="ov-hook-dot"></span><span class="ov-hook-text"></span></div>';
+            wrap.querySelector(".ov-hook-text").textContent = ov.text;
+            stage.appendChild(wrap);
+
+            tl.set(wrap, { visibility: "visible" }, s);
+            tl.fromTo(
+              wrap,
+              { opacity: 0, y: -14, scale: 0.96 },
+              { opacity: 1, y: 0, scale: 1, duration: Math.min(0.18, dur * 0.3), ease: "power3.out" },
+              s
+            );
+            tl.fromTo(
+              wrap,
+              { opacity: 1, y: 0 },
+              { opacity: 0, y: -8, duration: 0.14, ease: "power2.in" },
+              Math.max(s + 0.1, e - 0.14)
+            );
+            tl.set(wrap, { opacity: 0, visibility: "hidden" }, e);
+          } else if (ov.type === "callout-pill" && ov.text) {
+            var cwrap = document.createElement("div");
+            cwrap.id = "ov-callout-" + idx;
+            cwrap.className = "ov-callout-wrap";
+            cwrap.innerHTML =
+              '<div class="ov-callout-card"><div class="ov-callout-title"></div><div class="ov-callout-sub"></div></div>';
+            cwrap.querySelector(".ov-callout-title").textContent = ov.text;
+            var subEl = cwrap.querySelector(".ov-callout-sub");
+            if (ov.subtext) {
+              subEl.textContent = ov.subtext;
+            } else {
+              subEl.style.display = "none";
+            }
+            stage.appendChild(cwrap);
+
+            tl.set(cwrap, { visibility: "visible" }, s);
+            tl.fromTo(
+              cwrap,
+              { opacity: 0, y: 18 },
+              { opacity: 1, y: 0, duration: Math.min(0.22, dur * 0.3), ease: "power3.out" },
+              s
+            );
+            tl.fromTo(
+              cwrap,
+              { opacity: 1, y: 0 },
+              { opacity: 0, y: 10, duration: 0.15, ease: "power2.in" },
+              Math.max(s + 0.1, e - 0.15)
+            );
+            tl.set(cwrap, { opacity: 0, visibility: "hidden" }, e);
+          } else if (ov.type === "red-glow") {
+            var glow = document.createElement("div");
+            glow.id = "ov-glow-" + idx;
+            glow.className = "ov-red-glow";
+            glow.setAttribute("data-layout-ignore", "");
+            stage.appendChild(glow);
+
+            tl.set(glow, { visibility: "visible" }, s);
+            tl.fromTo(
+              glow,
+              { opacity: 0 },
+              { opacity: 1, duration: Math.min(0.2, dur * 0.3), ease: "power2.out" },
+              s
+            );
+            tl.fromTo(
+              glow,
+              { opacity: 1 },
+              { opacity: 0, duration: Math.min(0.2, dur * 0.3), ease: "power2.in" },
+              Math.max(s + 0.05, e - 0.2)
+            );
+            tl.set(glow, { opacity: 0, visibility: "hidden" }, e);
+          }
+        });
+
+        // Subtle 3-frame dip-cut overlays for camera transitions marked "dip" or "flash"
+        var cameraCues = Array.isArray(data.camera) ? data.camera : [];
+        cameraCues.forEach(function (cue, idx) {
+          if (cue.transition !== "dip" && cue.transition !== "flash") return;
+          var t = Number(cue.start || 0);
+          if (t <= 0.05 || t >= totalDuration - 0.1) return;
+          var dip = document.createElement("div");
+          dip.id = "ov-dip-" + idx;
+          dip.className = "ov-dip";
+          dip.setAttribute("data-layout-ignore", "");
+          dip.style.background = cue.transition === "flash" ? "#FFFFFF" : "#000000";
+          stage.appendChild(dip);
+
+          var peak = cue.transition === "flash" ? 0.18 : 0.42;
+          tl.set(dip, { visibility: "visible" }, Math.max(0, t - 0.05));
+          tl.fromTo(
+            dip,
+            { opacity: 0 },
+            { opacity: peak, duration: 0.05, ease: "power2.in" },
+            Math.max(0, t - 0.05)
+          );
+          tl.fromTo(
+            dip,
+            { opacity: peak },
+            { opacity: 0, duration: 0.07, ease: "power2.out" },
+            t
+          );
+          tl.set(dip, { opacity: 0, visibility: "hidden" }, t + 0.08);
+        });
+
+        tl.to({}, { duration: totalDuration }, 0);
+        window.__timelines["overlays"] = tl;
+        tl.seek(0);
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(buildAndRegister);
+      } else {
+        buildAndRegister();
+      }
+    })();
+  </script>
+</template>

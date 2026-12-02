@@ -1,0 +1,13 @@
+{
+  "name": "hyperframes-template",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/apply-input.mjs",
+    "apply": "node scripts/apply-input.mjs",
+    "dev": "npx --yes hyperframes@0.9.107 preview",
+    "check": "npx --yes hyperframes@0.9.107 check",
+    "render": "npx --yes hyperframes@0.9.107 render",
+    "publish": "npx --yes hyperframes@0.9.107 publish"
+  }
+}

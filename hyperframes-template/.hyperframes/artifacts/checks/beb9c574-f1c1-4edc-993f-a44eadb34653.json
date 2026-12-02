@@ -1,0 +1,235 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 3
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "clipped_text",
+        "severity": "info",
+        "time": 2.324,
+        "selector": "span.ov-hook-text",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 265.78,
+          "top": 306,
+          "right": 760.2,
+          "bottom": 339.59,
+          "width": 494.42,
+          "height": 33.59
+        },
+        "text": "ORANG NGGAK PERNAH BELI PRODUK LU",
+        "fixHint": "Text is 494px x 34px inside 494px x 34px and overflows by up to 7px; increase the text box height to at least ~41px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "bottom": 7
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 265.78,
+          "y": 306,
+          "width": 494.42,
+          "height": 33.59
+        },
+        "firstSeen": 2.324,
+        "lastSeen": 2.324,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.324
+        ]
+      }
+    ],
+    "duration": 41.834,
+    "samples": [
+      2.324,
+      6.972,
+      11.621,
+      16.269,
+      20.917,
+      25.565,
+      30.213,
+      34.862,
+      39.51
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.29:1; WCAG AA requires 3:1.",
+        "text": "LUBANG",
+        "fg": "rgb(212,1,3)",
+        "bg": "rgb(89,34,22)",
+        "ratio": 2.29,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(223,66,67)",
+        "large": true,
+        "selector": "#cap-hero-1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 330.203125,
+          "y": 429.90625,
+          "width": 339.59375,
+          "height": 110.90625
+        },
+        "time": 2.324,
+        "times": [
+          2.324
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.45:1; WCAG AA requires 3:1.",
+        "text": "ENGGAK",
+        "fg": "rgb(212,1,3)",
+        "bg": "rgb(61,42,36)",
+        "ratio": 2.45,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(221,55,56)",
+        "large": true,
+        "selector": "#cap-hero-5",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 329.078125,
+          "y": 429.90625,
+          "width": 341.84375,
+          "height": 110.90625
+        },
+        "time": 11.621,
+        "times": [
+          11.621
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.99:1; WCAG AA requires 3:1.",
+        "text": "JADI TENANG",
+        "fg": "rgb(212,1,3)",
+        "bg": "rgb(61,15,13)",
+        "ratio": 2.99,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(213,4,6)",
+        "large": true,
+        "selector": "#cap-hero-12",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 217.421875,
+          "y": 429.90625,
+          "width": 565.140625,
+          "height": 110.90625
+        },
+        "time": 39.51,
+        "times": [
+          39.51
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.324,
+      11.621,
+      20.917,
+      30.213,
+      39.51
+    ],
+    "checked": 11,
+    "passed": 8
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 335
+  },
+  "audio": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/speaker.mp4 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#speaker-video",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "timeRange": [
+          0,
+          41.834
+        ],
+        "fixHint": "Remove data-has-audio=\"true\" from the video, or point it at a file with an audio track."
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
